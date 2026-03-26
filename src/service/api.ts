@@ -3,6 +3,8 @@ import axios from 'axios';
 const BASE_URL =
   'https://www.themealdb.com/api/json/v1/1/filter.php?a=canadian';
 
+const SEARCH_URL = 'https://www.themealdb.com/api/json/v1/1/lookup.php';
+
 //GET DATA
 export const getMeals = async () => {
   try {
@@ -10,6 +12,20 @@ export const getMeals = async () => {
     return response.data;
   } catch (error) {
     console.log('Error:', error);
+    throw error;
+  }
+};
+//search query
+export const getDish = async id => {
+  try {
+    const response = await axios.get(SEARCH_URL, {
+      params: {
+        i: id,
+      },
+    });
+    return response.data;
+  } catch (error) {
+    console.log(error);
     throw error;
   }
 };

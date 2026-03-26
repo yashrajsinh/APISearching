@@ -1,14 +1,16 @@
 import React from 'react';
-import { View } from 'react-native';
+
 //component
 import RenderView from '../components/CardView/RenderView';
+
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 type Props = {};
 
 export default function HomeScreen({}: Props) {
   return (
-    <View style={{ flex: 1 }}>
+    <SafeAreaView style={{ flex: 1 }}>
       <RenderView />
-    </View>
+    </SafeAreaView>
   );
 }

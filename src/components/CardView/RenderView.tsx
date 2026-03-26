@@ -15,9 +15,15 @@ type Meal = {
   strMeal: string;
   strMealThumb: string;
 };
+
+//hook
+import { useNavigation } from '@react-navigation/native';
 const RenderView = (props: Props) => {
   //useState to hold response
   const [meals, setMeals] = useState<Meal[]>([]);
+
+  //nav hook
+  const navigation = useNavigation();
 
   //call API to show data
   useEffect(() => {
@@ -35,7 +41,9 @@ const RenderView = (props: Props) => {
   return (
     <View>
       <FlatList
-        ListHeaderComponent={<SearchHeader />}
+        ListHeaderComponent={
+          <SearchHeader onSearchPress={() => navigation.navigate('Search')} />
+        }
         data={meals}
         keyExtractor={item => item.idMeal.toString()}
         renderItem={({ item }) => (
