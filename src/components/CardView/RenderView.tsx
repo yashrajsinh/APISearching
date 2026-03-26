@@ -7,8 +7,6 @@ import SearchHeader from '../SearchHeader/SearchHeader';
 //API service
 import { getMeals } from '../../service/api';
 
-type Props = {};
-
 //model
 type Meal = {
   idMeal: string;
@@ -18,7 +16,7 @@ type Meal = {
 
 //hook
 import { useNavigation } from '@react-navigation/native';
-const RenderView = (props: Props) => {
+const RenderView = () => {
   //useState to hold response
   const [meals, setMeals] = useState<Meal[]>([]);
 
@@ -42,7 +40,9 @@ const RenderView = (props: Props) => {
     <View>
       <FlatList
         ListHeaderComponent={
-          <SearchHeader onSearchPress={() => navigation.navigate('Search')} />
+          <SearchHeader
+            onSearchPress={() => navigation.navigate('Search', { id: 52770 })}
+          />
         }
         data={meals}
         keyExtractor={item => item.idMeal.toString()}

@@ -16,7 +16,7 @@ export const getMeals = async () => {
   }
 };
 //search query
-export const getDish = async id => {
+export const getDishById = async id => {
   try {
     const response = await axios.get(SEARCH_URL, {
       params: {
