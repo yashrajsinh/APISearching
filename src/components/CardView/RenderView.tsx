@@ -3,8 +3,10 @@ import React, { useEffect, useState } from 'react';
 
 //components
 import CardView from './CardView';
+import SearchHeader from '../SearchHeader/SearchHeader';
 //API service
 import { getMeals } from '../../service/api';
+
 type Props = {};
 
 //model
@@ -33,6 +35,7 @@ const RenderView = (props: Props) => {
   return (
     <View>
       <FlatList
+        ListHeaderComponent={<SearchHeader />}
         data={meals}
         keyExtractor={item => item.idMeal.toString()}
         renderItem={({ item }) => (

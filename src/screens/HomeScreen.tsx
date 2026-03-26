@@ -7,7 +7,7 @@ type Props = {};
 
 export default function HomeScreen({}: Props) {
   return (
-    <View>
+    <View style={{ flex: 1 }}>
       <RenderView />
     </View>
   );
