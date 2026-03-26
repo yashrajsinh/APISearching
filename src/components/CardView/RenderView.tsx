@@ -1,4 +1,4 @@
-import { View, Text, FlatList, StyleSheet } from 'react-native';
+import { View, FlatList } from 'react-native';
 import React, { useEffect, useState } from 'react';
 
 //components
@@ -16,6 +16,7 @@ type Meal = {
 const RenderView = (props: Props) => {
   //useState to hold response
   const [meals, setMeals] = useState<Meal[]>([]);
+
   //call API to show data
   useEffect(() => {
     const fetchData = async () => {
