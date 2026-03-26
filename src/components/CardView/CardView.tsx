@@ -1,5 +1,5 @@
 import { View, Text, Image, StyleSheet } from 'react-native';
-import React from 'react';
+import React, { useState } from 'react';
 
 type Props = {
   name: string;
@@ -7,20 +7,34 @@ type Props = {
 };
 
 const CardView = ({ name, image }: Props) => {
+  const [rating] = useState(() => (Math.random() * (5 - 4.2) + 4.2).toFixed(1));
+
+  const [reviews] = useState(() => Math.floor(Math.random() * 1000 + 100));
+
   return (
     <View style={styles.shadowWrapper}>
       <View style={styles.card}>
         {/* Image */}
         <Image source={{ uri: image }} style={styles.image} />
 
-        {/* Dark gradient feel */}
+        {/* Overlay */}
         <View style={styles.overlay} />
+
+        {/* Bottom fade */}
+        <View style={styles.bottomFade} />
+
+        {/* Rating */}
+        <View style={styles.topRight}>
+          <Text style={styles.ratingBadge}>⭐ {rating}</Text>
+        </View>
 
         {/* Content */}
         <View style={styles.textContainer}>
           <Text numberOfLines={1} style={styles.name}>
             {name}
           </Text>
+
+          <Text style={styles.subText}>{reviews} reviews</Text>
         </View>
       </View>
     </View>
@@ -28,18 +42,18 @@ const CardView = ({ name, image }: Props) => {
 };
 
 export default CardView;
-
 const styles = StyleSheet.create({
   shadowWrapper: {
     marginHorizontal: 12,
-    marginVertical: 8,
+    marginVertical: 10,
 
-    // better shadow
+    // shadow (iOS)
     shadowColor: '#000',
     shadowOpacity: 0.25,
     shadowRadius: 12,
     shadowOffset: { width: 0, height: 6 },
 
+    // shadow (Android)
     elevation: 6,
   },
 
@@ -49,7 +63,7 @@ const styles = StyleSheet.create({
     backgroundColor: '#111',
     overflow: 'hidden',
 
-    // subtle border glow
+    // subtle border
     borderWidth: 1,
     borderColor: 'rgba(255,255,255,0.06)',
   },
@@ -62,9 +76,32 @@ const styles = StyleSheet.create({
 
   overlay: {
     ...StyleSheet.absoluteFillObject,
+    backgroundColor: 'rgba(0,0,0,0.35)', // darken image
+  },
 
-    // 👇 better than flat overlay (top lighter, bottom darker)
-    backgroundColor: 'rgba(0,0,0,0.2)',
+  bottomFade: {
+    position: 'absolute',
+    bottom: 0,
+    left: 0,
+    right: 0,
+    height: 60,
+    backgroundColor: 'rgba(0,0,0,0.6)', // fake gradient
+  },
+
+  topRight: {
+    position: 'absolute',
+    top: 10,
+    right: 10,
+  },
+
+  ratingBadge: {
+    backgroundColor: 'rgba(0,0,0,0.7)',
+    color: '#fff',
+    paddingHorizontal: 8,
+    paddingVertical: 4,
+    borderRadius: 8,
+    fontSize: 12,
+    fontWeight: '600',
   },
 
   textContainer: {
@@ -75,15 +112,18 @@ const styles = StyleSheet.create({
 
     paddingVertical: 12,
     paddingHorizontal: 14,
-
-    // smoother glass effect
-    backgroundColor: 'rgba(0,0,0,0.55)',
   },
 
   name: {
     color: '#fff',
     fontSize: 18,
-    fontWeight: '600', // less harsh than 700
+    fontWeight: '600',
     letterSpacing: 0.3,
+  },
+
+  subText: {
+    color: '#bbb',
+    fontSize: 12,
+    marginTop: 2,
   },
 });
