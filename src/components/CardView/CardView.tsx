@@ -6,6 +6,13 @@ type Props = {
   image: string;
 };
 
+{
+  /* === 
+  Redners the main screen cardview accepts 
+  1. name - dish name 
+  2. image - dish image 
+  === */
+}
 const CardView = ({ name, image }: Props) => {
   const [rating] = useState(() => (Math.random() * (5 - 4.2) + 4.2).toFixed(1));
 

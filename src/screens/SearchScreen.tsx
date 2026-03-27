@@ -4,6 +4,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 //get Dish api
 import { getDishById } from '../service/api';
+import DishCard from '../components/DishView/DishView';
 
 type Props = {
   route: any; // we’ll improve this later with types
@@ -23,9 +24,8 @@ const SearchScreen = ({ route }: Props) => {
     fetchDish();
   }, [id]);
   return (
-  <SafeAreaView style={{ flex: 1 }}>
-      <Text>SearchScreen</Text>
-      <Text>{JSON.stringify(dish)}</Text>
+    <SafeAreaView style={{ flex: 1 }}>
+      <DishCard dish={dish?.meals?.[0]} />
     </SafeAreaView>
   );
 };

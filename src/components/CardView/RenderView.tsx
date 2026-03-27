@@ -7,6 +7,12 @@ import SearchHeader from '../SearchHeader/SearchHeader';
 //API service
 import { getMeals } from '../../service/api';
 
+{
+  /* === 
+ Show flatlist and uses Cardview component
+  === */
+}
+
 //model
 type Meal = {
   idMeal: string;
@@ -19,6 +25,7 @@ import { useNavigation } from '@react-navigation/native';
 const RenderView = () => {
   //useState to hold response
   const [meals, setMeals] = useState<Meal[]>([]);
+  const [searchID, setSearchID] = useState('');
 
   //nav hook
   const navigation = useNavigation();
@@ -41,7 +48,11 @@ const RenderView = () => {
       <FlatList
         ListHeaderComponent={
           <SearchHeader
-            onSearchPress={() => navigation.navigate('Search', { id: 52770 })}
+            value={searchID}
+            onChangeText={setSearchID}
+            onSearchPress={() =>
+              navigation.navigate('Search', { id: searchID })
+            }
           />
         }
         data={meals}
